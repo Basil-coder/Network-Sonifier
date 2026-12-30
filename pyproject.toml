@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-sonifier"
+version = "1.0.0"
+description = "Local network telemetry dashboard with real-time audible anomaly cues"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9,<8"]
+authors = [{name = "Basil Jr. Koketso Paynter"}]
+keywords = ["network-monitoring", "sonification", "cybersecurity", "observability", "soc"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: System :: Networking :: Monitoring"]
+
+[project.scripts]
+network-sonifier = "network_sonifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+network_sonifier = ["web/*.html", "web/*.css", "web/*.js"]

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <title>Network Sonifier | Live telemetry</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">▂▅▇▃</span><div>NETWORK<span class="accent">SONIFIER</span><small>Local network telemetry</small></div></div>
+    <div class="top-right"><span id="source" class="tag">Connecting</span><span id="status" class="status" role="status"><i></i> Starting</span></div>
+  </header>
+  <main>
+    <section class="summary">
+      <div><div class="eyebrow">OBSERVABILITY / AUDIO MONITOR</div><h1>Hear the network.</h1><p>Monitor traffic, listen for changes, investigate anomalies.</p></div>
+      <a class="button secondary" href="/api/export.csv" download>↓ Export telemetry</a>
+    </section>
+    <div class="notice" id="notice" role="status">Waiting for the first telemetry sample.</div>
+    <section class="metrics" aria-label="Traffic metrics">
+      <article class="metric"><div>Packet rate <span>pps</span></div><strong id="pps">—</strong><small id="pps-detail">Total received + sent</small></article>
+      <article class="metric"><div>Throughput <span>bit/s</span></div><strong id="bps">—</strong><small id="bps-detail">Inbound + outbound</small></article>
+      <article class="metric"><div>Interface errors <span>count</span></div><strong id="errors">—</strong><small>Last sampling interval</small></article>
+      <article class="metric"><div>Packet drops <span>count</span></div><strong id="drops">—</strong><small>Last sampling interval</small></article>
+    </section>
+    <div class="monitor">
+      <section class="panel traffic">
+        <div class="panel-heading"><div><h2>Traffic activity</h2><p>Packet rate over the most recent samples</p></div><span class="tag" id="chart-limit">Limit —</span></div>
+        <div class="legend"><span><i class="total"></i> Total</span><span><i class="receive"></i> Receive</span><span><i class="send"></i> Send</span><span><i class="baseline"></i> Baseline threshold</span></div>
+        <canvas id="chart" role="img" aria-label="Time series of total, received and sent packets and baseline threshold"></canvas>
+        <footer><span id="history">0 samples</span><span id="last">No data</span></footer>
+      </section>
+      <section class="panel audio">
+        <div class="panel-heading"><div><h2>Audio monitor</h2><p>Traffic is mapped to sound.</p></div><span id="audio-state" class="tag">Muted</span></div>
+        <div class="frequency"><span id="frequency">200</span><span class="unit">Hz</span></div>
+        <div class="wave" aria-hidden="true" id="wave"></div>
+        <div class="audio-detail"><span>Signal intensity</span><strong id="intensity">0%</strong></div>
+        <progress id="intensity-meter" max="100" value="0">0%</progress>
+        <button class="button primary" id="audio-toggle" type="button">Enable audio</button>
+        <label class="volume" for="volume"><span>Volume</span><output id="volume-value">25%</output></label>
+        <input type="range" id="volume" min="0" max="100" value="25">
+        <p class="fine">Low, continuous tones indicate packet volume. Short double pulses indicate new anomaly alerts. Start at low volume.</p>
+        <p class="fine" id="audio-message" role="status"></p>
+      </section>
+    </div>
+    <section class="panel events">
+      <div class="panel-heading"><div><h2>Event stream <span class="event-total" id="event-total">0</span></h2><p>Heuristic alerts, not confirmed security incidents.</p></div><label class="filter">Filter <select id="event-filter"><option value="all">All events</option><option value="traffic_limit">Traffic limit</option><option value="traffic_spike">Baseline spike</option><option value="interface_errors">Errors</option><option value="packet_drops">Drops</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Observed / threshold</th><th>Severity</th></tr></thead><tbody id="event-rows"></tbody></table></div>
+      <div id="empty-events" class="empty">No anomalies recorded.</div>
+    </section>
+    <footer class="page-footer"><span>Privacy-first • aggregate counters only • local connection</span><span>Network Sonifier v1.0.0</span></footer>
+  </main>
+</body>
+</html>
